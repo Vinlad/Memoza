@@ -27,7 +27,9 @@ jobs:
         run: choco install innosetup -y --no-progress
 
       - name: Build MemozaSetup.exe
-        run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\Memoza.iss'
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer\Memoza.iss"'
+
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
