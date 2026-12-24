@@ -1,0 +1,36 @@
+name: Release Memoza
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish Memoza (self-contained or framework-dependent)
+        run: dotnet publish src/Memoza.App/Memoza.App.csproj -c Release -o publish/Memoza --nologo
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build MemozaSetup.exe
+        run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\Memoza.iss'
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/installer/MemozaSetup.exe
+          generate_release_notes: true

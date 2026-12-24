@@ -1,0 +1,6 @@
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Memoza.exe
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Assets\memoza.ico
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Memoza.dll
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Memoza.deps.json
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Memoza.runtimeconfig.json
+C:\Users\VI\Desktop\Memoza\publish\Memoza\Memoza.pdb
