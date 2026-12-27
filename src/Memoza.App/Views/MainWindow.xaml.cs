@@ -19,6 +19,15 @@ public partial class MainWindow : Window
     public MainWindow(App app, AppState state)
     {
         InitializeComponent();
+Loaded += (_, _) =>
+        {
+            CheckUpdateButton.ApplyTemplate();
+            if (CheckUpdateButton.Template?.FindName("AppVersionText", CheckUpdateButton) is System.Windows.Controls.TextBlock versionBlock)
+            {
+                versionBlock.Text = $"v{Memoza.App.Services.UpdateService.GetCurrentVersionString()}";
+            }
+        };
+
         _app = app;
         _state = state;
 
