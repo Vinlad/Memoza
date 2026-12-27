@@ -18,7 +18,7 @@ public sealed record UpdateCheckResult(
 public sealed class UpdateService
 {
     // Replace with your actual GitHub username and repository name
-    public const string GitHubOwner = "YOUR_GITHUB_USERNAME";
+    public const string GitHubOwner = "Vinlad";
     public const string GitHubRepo = "Memoza";
 
     private static readonly HttpClient Http = CreateClient();
