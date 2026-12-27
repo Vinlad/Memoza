@@ -226,7 +226,6 @@ public partial class MainWindow : Window
         }
     }
 
-
     private string? _pendingUpdateUrl;
 
     public void ApplyUpdateResult(Memoza.App.Services.UpdateCheckResult result)
@@ -250,10 +249,36 @@ public partial class MainWindow : Window
 
     private async void CheckUpdateButton_Click(object sender, RoutedEventArgs e)
     {
+        var button = sender as System.Windows.Controls.Button;
+        var prevContent = button?.Content;
+
+        if (button is not null)
+        {
+            button.IsEnabled = false;
+            button.Content = "Проверяю...";
+        }
+
         UpdateStatusTitle.Text = "Проверка обновлений…";
-        UpdateStatusSubtitle.Text = "Запрос к GitHub Releases";
-        var res = await _app.CheckForUpdatesNowAsync(manual: true);
-        ApplyUpdateResult(res);
+        UpdateStatusSubtitle.Text = "Запрос к GitHub Releases (Vinlad/Memoza)";
+
+        try
+        {
+            var res = await _app.CheckForUpdatesNowAsync(manual: true);
+            ApplyUpdateResult(res);
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusTitle.Text = "Ошибка проверки";
+            UpdateStatusSubtitle.Text = ex.Message;
+        }
+        finally
+        {
+            if (button is not null)
+            {
+                button.Content = prevContent;
+                button.IsEnabled = true;
+            }
+        }
     }
 
     private async void InstallUpdateButton_Click(object sender, RoutedEventArgs e)
@@ -277,3 +302,4 @@ public partial class MainWindow : Window
     private static Brush BrushFromHex(string hex)
         => new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
 }
+
